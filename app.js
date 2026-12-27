@@ -71,4 +71,67 @@ splash=()=>{show('',`<div class="mid"><img src="${logo}" alt="HK Code Academy"><
 prof=()=>show('Profile',`<div class="mid"><h1>👨‍💻</h1><h2>${esc(S.name)}</h2>Code Learner<br>⭐ Beginner</div>`+[['📊','My Progress','prog()'],['🔖','Bookmarks','marks()'],['⬇️','Downloads','downs()'],['⚙️','Settings','settings()'],['🌐','Change Language',"S.lang=S.lang==='en'?'bn':'en';save();prof()"],['ℹ️','About App','about()']].map(x=>`<button class="w" data-go="${x[2]}">${x[0]} <span>${x[1]}</span></button>`).join('')+'<button class="w out" data-go="S.name=\'\';save();login()">Logout</button>','prof');
 const oldLib=lib;
 lib=()=>{oldLib();app.insertAdjacentHTML('beforeend','<h3>ফ্রি বাংলা বই (অনলাইনে পড়ুন)</h3>'+[['কম্পিউটার প্রোগ্রামিং','তামিম শাহরিয়ার সুবিন','http://cpbook.subeen.com/2011/08/blog-post.html'],['হুকুশ পাকুশের প্রোগ্রামিং শিক্ষা','ইকরাম মাহমুদ','https://hukush-pakush.com/chap1'],['বাংলা প্রোগ্রামিং রিসোর্স','ওপেন সোর্স তালিকা','https://github.com/me-shaon/bangla-programming-resources']].map(x=>`<a href="${x[2]}" target="_blank" rel="noopener" style="display:block;color:#fff;background:#101a38;border:1px solid #24335f;border-radius:12px;padding:10px;margin:8px 0;text-decoration:none">📘 ${x[0]}<br><small>${x[1]}</small></a>`).join(''))};
+B[0].ch=[
+['ওয়েব ও HTML কী',`আপনি যখন কোনো ওয়েবসাইট খোলেন, ব্রাউজার (যেমন Chrome) একটা ফাইল পড়ে সেটাকে সাজিয়ে দেখায়। সেই ফাইলের ভাষা হলো HTML।
+
+HTML প্রোগ্রামিং ভাষা নয়, এটা মার্কআপ ভাষা। এটা বলে দেয় কোনটা শিরোনাম, কোনটা লেখা, কোনটা ছবি।
+
+একটা ওয়েবসাইটে তিনটি অংশ থাকে: HTML কাঠামো, CSS সাজসজ্জা, আর JavaScript কাজ।
+
+অনুশীলন: নিচের লেখায় নিজের নাম বসিয়ে চালান।`,'<h1>আমি রাফি</h1>\n<p>আমি ওয়েবসাইট বানানো শিখছি।</p>'],
+['ট্যাগ, এলিমেন্ট ও অ্যাট্রিবিউট',`ট্যাগ লেখা হয় কোণ বন্ধনীর ভেতরে। বেশিরভাগ ট্যাগের শুরু আর শেষ আছে। শেষ ট্যাগে / চিহ্ন থাকে।
+
+শুরু ট্যাগ + ভেতরের লেখা + শেষ ট্যাগ মিলে হয় একটি এলিমেন্ট।
+
+অ্যাট্রিবিউট হলো ট্যাগের বাড়তি তথ্য। এটা শুরু ট্যাগে name="value" আকারে লেখা হয়।
+
+সাধারণ ভুল: শেষ ট্যাগ দিতে ভুলে যাওয়া।
+
+অনুশীলন: title-এর লেখা বদলে অনুচ্ছেদে আঙুল চেপে ধরুন বা মাউস রাখুন।`,'<p title="আমি একটি অ্যাট্রিবিউট">এটি একটি এলিমেন্ট।</p>'],
+['পেজের মূল কাঠামো',`প্রতিটি HTML পেজের একটা নির্দিষ্ট কাঠামো থাকে।
+
+DOCTYPE ব্রাউজারকে জানায় এটা আধুনিক HTML। html পুরো পেজকে ধরে রাখে। head-এ থাকে পেজের তথ্য, যা পর্দায় দেখা যায় না। body-তে থাকে দেখার সবকিছু।
+
+meta charset="UTF-8" না দিলে বাংলা লেখা ভাঙা দেখাতে পারে।
+
+ফোনে ফাইল সেভ করার সময় নামের শেষে .html দিন।`,'<!DOCTYPE html>\n<html lang="bn">\n<head>\n  <meta charset="UTF-8">\n  <title>আমার পেজ</title>\n</head>\n<body>\n  <h1>স্বাগতম</h1>\n</body>\n</html>'],
+['শিরোনাম ও লেখা',`শিরোনামের ছয়টি স্তর আছে: h1 সবচেয়ে বড়, h6 সবচেয়ে ছোট। একটি পেজে সাধারণত একটিই h1 রাখা ভালো।
+
+p দিয়ে অনুচ্ছেদ। strong গুরুত্বপূর্ণ লেখা মোটা করে, em বাঁকা করে। br নতুন লাইন আনে, hr একটা দাগ টানে। br ও hr-এর শেষ ট্যাগ নেই।
+
+অনুশীলন: আপনার পছন্দের বিষয়ে একটি শিরোনাম ও দুটি অনুচ্ছেদ লিখুন।`,'<h1>বড় শিরোনাম</h1>\n<h3>ছোট শিরোনাম</h3>\n<p><strong>মোটা</strong> এবং <em>বাঁকা</em> লেখা।<br>নতুন লাইন।</p>\n<hr>'],
+['লিংক ও ছবি',`a ট্যাগ লিংক বানায়। href অ্যাট্রিবিউটে ঠিকানা লিখতে হয়। target="_blank" দিলে নতুন ট্যাবে খোলে।
+
+img ট্যাগ ছবি দেখায়। src হলো ছবির ফাইল বা ঠিকানা। alt হলো ছবির বর্ণনা, ছবি না এলে বা যিনি দেখতে পান না তাঁর জন্য।
+
+ছবি না এলে দেখুন ফাইলের নাম হুবহু মিলছে কি না। বড় হাতের আর ছোট হাতের অক্ষর আলাদা।`,'<a href="https://github.com" target="_blank">GitHub খুলুন</a>\n<br>\n<img src="logo.jpg" alt="অ্যাপের লোগো" width="150">'],
+['তালিকা',`দুই ধরনের তালিকা বেশি লাগে। ul বুলেট দেয়, ol নম্বর দেয়। দুটোতেই প্রতিটি আইটেম li ট্যাগে থাকে।
+
+একটি li-এর ভেতরে আরেকটি তালিকা রাখা যায়।
+
+অনুশীলন: আপনার দিনের রুটিন নম্বর তালিকায় লিখুন।`,'<ol>\n  <li>HTML শিখব</li>\n  <li>CSS শিখব\n    <ul>\n      <li>রং</li>\n      <li>বক্স</li>\n    </ul>\n  </li>\n</ol>'],
+['টেবিল',`সারি ও কলামে তথ্য দেখাতে table লাগে। tr হলো একটি সারি, th শিরোনাম ঘর, td সাধারণ ঘর।
+
+পেজ সাজানোর জন্য টেবিল ব্যবহার করবেন না, শুধু তথ্যের জন্য।
+
+অনুশীলন: আরেকটি সারি যোগ করুন।`,'<table border="1" cellpadding="8">\n  <tr><th>বিষয়</th><th>নম্বর</th></tr>\n  <tr><td>বাংলা</td><td>85</td></tr>\n  <tr><td>গণিত</td><td>90</td></tr>\n</table>'],
+['ফর্ম',`ব্যবহারকারীর কাছ থেকে তথ্য নিতে form লাগে। input-এর type বদলালে ঘরের কাজ বদলায়: text, email, password, number, checkbox।
+
+label বলে দেয় কোন ঘরে কী লিখতে হবে। required দিলে ঘর খালি রাখা যায় না।
+
+মনে রাখুন: শুধু HTML দিয়ে তথ্য কোথাও জমা থাকে না, সেজন্য সার্ভার লাগে।`,'<form onsubmit="return false">\n  <label>নাম <input type="text" required></label><br>\n  <label>ইমেইল <input type="email"></label><br>\n  <label><input type="checkbox"> আমি রাজি</label><br>\n  <button>জমা দিন</button>\n</form>'],
+['অর্থবহ ট্যাগ',`header, nav, main, section ও footer ট্যাগ পেজের অংশগুলোর অর্থ বোঝায়। দেখতে সাধারণ div-এর মতো হলেও কোড পড়া সহজ হয় এবং সার্চ ইঞ্জিন ভালো বোঝে।
+
+div হলো সাধারণ বক্স, span লাইনের ভেতরের ছোট অংশ।`,'<header><h1>আমার সাইট</h1></header>\n<nav><a href="#">হোম</a> <a href="#">যোগাযোগ</a></nav>\n<main><section><h2>পরিচয়</h2><p>আমার কথা।</p></section></main>\n<footer>শেষ কথা</footer>'],
+['প্রজেক্ট: পরিচিতি পেজ',`এবার সব একসাথে। একটি পরিচিতি পেজ বানান, যেখানে থাকবে:
+
+1. আপনার নাম শিরোনামে
+2. দুই লাইনের পরিচয়
+3. শখের তালিকা
+4. একটি লিংক
+
+নিচের কোড থেকে শুরু করে নিজের মতো বদলান। শেষ হলে CSS বই শুরু করুন।`,'<h1>আপনার নাম</h1>\n<p>আমি কোডিং শিখছি।</p>\n<h2>আমার শখ</h2>\n<ul>\n  <li>বই পড়া</li>\n</ul>\n<a href="#">যোগাযোগ</a>']];
+B[0].ch.forEach(c=>c[1]=esc(c[1]));
+document.head.insertAdjacentHTML('beforeend','<style>main p{white-space:pre-line}</style>');
+lib=oldLib;
 ({index:splash,login:login,home:home,course:()=>course(0),editor:()=>editor(),library:()=>lib(),quiz:()=>quiz(),progress:()=>prog(),profile:()=>prof()})[window.PAGE||"index"]();
